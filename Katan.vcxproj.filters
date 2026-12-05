@@ -33,7 +33,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\Board\Coordinate.h">
+    <ClInclude Include="include\Board\HexCoordinate.h">
       <Filter>Header Files\Board</Filter>
     </ClInclude>
     <ClInclude Include="include\Board\Hexagon.h">
@@ -60,12 +60,15 @@
     <ClInclude Include="include\Board\VertexCoordinate.h">
       <Filter>Header Files\Board</Filter>
     </ClInclude>
-    <ClInclude Include="include\common\utility.h">
+    <ClInclude Include="include\Common\utility.h">
+      <Filter>Header Files\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Common\Exceptions.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\Board\Coordinate.cpp">
+    <ClCompile Include="src\Board\HexCoordinate.cpp">
       <Filter>Source Files\Board</Filter>
     </ClCompile>
     <ClCompile Include="src\Board\Hexagon.cpp">

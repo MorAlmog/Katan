@@ -1,18 +1,16 @@
-#include "Board\Hexagon.h"
-
 #include "Board/Hexagon.h"
 
 Hexagon::Hexagon(
-    Coordinate coordinate,
-    const std::array<VertexID, 6>& verticesID,
-    const std::array<EdgeID, 6>& edgesID
+    HexCoordinate coordinate,
+    const std::array<VertexID, 6>& vertexIDs,
+    const std::array<EdgeID, 6>& edgeIDs
 ) :
     coordinate(coordinate),
-    verticesID(verticesID),
-    edgesID(edgesID) {}
+    vertexIDs(vertexIDs),
+    edgeIDs(edgeIDs) {}
 
 // ----------- getters -----------
-Coordinate Hexagon::getCoordinate() const {
+HexCoordinate Hexagon::getCoordinate() const {
     return coordinate;
 }
 
@@ -24,12 +22,12 @@ int Hexagon::getNumber() const {
     return number;
 }
 
-VertexID Hexagon::getVertex(int index) const {
-    return verticesID.at(index);
+VertexID Hexagon::getVertexID(int index) const {
+    return vertexIDs.at(index);
 }
 
-EdgeID Hexagon::getEdge(int index) const {
-    return edgesID.at(index);
+EdgeID Hexagon::getEdgeID(int index) const {
+    return edgeIDs.at(index);
 }
 
 // ----------- setters -----------

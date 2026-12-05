@@ -6,13 +6,14 @@
 
 #include <vector>
 
+// idea - Vertex& vertex = vertices.at(vertexMap.at(vc));
+
 class Vertex {
 private:
-    int x = 0;
-    int y = 0;
-    int VertexID = 0;
-
+    VertexCoordinate coordinate;
+    const VertexID id;
     PlayerID owner = NO_PLAYER;
+
     BuildingType building = BuildingType::NONE;
     std::vector<EdgeID> edges;
 
@@ -21,23 +22,30 @@ private:
     void connectEdge(EdgeID edge);
 
 public:
-    Vertex(int x, int y);
-    Vertex(const VertexCoordinate& vc);
+    Vertex(int x, int y, VertexID id);
+    Vertex(const VertexCoordinate& vc, VertexID id);
 
     PlayerID getOwner() const;
     BuildingType getBuilding() const;
-    const std::vector<EdgeID>& getEdges() const;
+    const std::vector<EdgeID>& getEdgeIDs() const;
+
+    void print() const;
 
     int getX() const {
-        return x;
+        return coordinate.getX();
     }
     int getY() const {
-        return y;
+        return coordinate.getY();
+    }
+    VertexID getID() const {
+        return id;
+    }
+    VertexCoordinate getCoordinates() const {
+        return coordinate;
     }
 
-    auto operator<=>(const Vertex& other) const = default;
-
     bool isOccupied() const;
-};
 
-// mid vertex (2q+r, 3r)
+private:
+
+};

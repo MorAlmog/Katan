@@ -3,30 +3,31 @@
 #include <array>
 #include "Common/Types.h"
 #include "Common/Resource.h"
-#include "Board/Coordinate.h"
+#include "Board/HexCoordinate.h"
 
 class Hexagon {
 private:
-    Coordinate coordinate;
+    HexagonID id;
+    HexCoordinate coordinate;
     Resource resource = Resource::NONE;
     int number = 0;
 
-    std::array<VertexID, 6> verticesID;
-    std::array<EdgeID, 6> edgesID;
+    std::array<VertexID, 6> vertexIDs;
+    std::array<EdgeID, 6> edgeIDs;
 
 public:
     Hexagon(
-        Coordinate coordinate,
-        const std::array<VertexID, 6>& verticesID,
-        const std::array<EdgeID, 6>& edgesID
+        HexCoordinate coordinate,
+        const std::array<VertexID, 6>& vertexIDs,
+        const std::array<EdgeID, 6>& edgeIDs
     );
 
-    Coordinate getCoordinate() const;
+    HexCoordinate getCoordinate() const;
     Resource getResource() const;
     int getNumber() const;
 
-    VertexID getVertex(int index) const;
-    EdgeID getEdge(int index) const;
+    VertexID getVertexID(int index) const;
+    EdgeID getEdgeID(int index) const;
 
     void setResource(Resource resource);
     void setNumber(int number);
